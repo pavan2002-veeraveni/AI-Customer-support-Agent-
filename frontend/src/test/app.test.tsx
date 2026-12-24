@@ -25,12 +25,16 @@ beforeEach(() => {
 })
 
 describe('CloudPulse Frontend Smoke Tests', () => {
-  it('renders login page with demo RBAC buttons', () => {
+  it('renders login page with visible demo RBAC credentials', () => {
     renderWithProviders(<Login />)
     expect(screen.getByText(/CloudPulse AI Support/i)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Admin/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Agent/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Customer/i })).toBeInTheDocument()
+    expect(screen.getByText(/admin@cloudpulse\.example/i)).toBeInTheDocument()
+    expect(screen.getByText(/AdminPass123!/i)).toBeInTheDocument()
+    expect(screen.getByText(/agent@cloudpulse\.example/i)).toBeInTheDocument()
+    expect(screen.getByText(/AgentPass123!/i)).toBeInTheDocument()
+    expect(screen.getByText(/customer@cloudpulse\.example/i)).toBeInTheDocument()
+    expect(screen.getByText(/CustomerPass123!/i)).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: /^Use$/i })).toHaveLength(3)
   })
 
   it('renders dashboard metrics from API', async () => {

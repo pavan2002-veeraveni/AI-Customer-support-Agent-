@@ -1,0 +1,21 @@
+# Requirements Mapping & Traceability Matrix
+
+| ID | Requirement | Existing Implementation | Missing Functionality | Implementation Plan | Test Case | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| R-01 | 20+ Markdown KB articles covering billing, refunds, account, login, subscriptions, tech, orders, FAQs | 22 articles in `backend/kb/*.md` | None | Completed | `test_kb_has_at_least_20_articles` | Done |
+| R-02 | Chunking, embedding (`text-embedding-3-small` live; deterministic TF-IDF/numpy test), persistence, cosine similarity, top-K, threshold 0.30, citations | `backend/app/services/kb.py` + `kb.py` | None | Completed | `test_kb_retrieval_and_recall_at_3`, `test_kb_below_threshold_refusal` | Done |
+| R-03 | Recall@3 evaluation against labelled correct articles + 10-question retrieval output + refusal transcript | `kb.py` -> `10/10 (100%)` + `backend/traces/kb_retrieval_10q.json` + `refusal_transcript.json` | None | Completed | `test_kb_retrieval_and_recall_at_3` | Done |
+| R-04 | Guarded `lookup_ticket` over real store | `backend/app/services/ticket_tools.py` | None | Completed | `test_lookup_ticket_found_and_missing` | Done |
+| R-05 | Guarded `add_tag` with duplicate prevention + audit log | `backend/app/services/ticket_tools.py` | None | Completed | `test_add_tag_prevents_duplicates_and_audits` | Done |
+| R-06 | Guarded `issue_refund` capped at $100, rejects negative/invalid, requires approval, idempotent, atomic tx, unique ref, audit log | `ticket_tools.py` + `refund_service.py` | None | Completed | `test_refund_cap_enforced`, `test_refund_idempotency_blocks_second_refund`, `test_refund_approval_required_for_agent`, `test_refund_rejects_negative_zero_and_invalid` | Done |
+| R-07 | Guarded `escalate` with reason, status update, human queue entry, audit log | `ticket_tools.py` | None | Completed | `test_escalate_updates_status_and_audits` | Done |
+| R-08 | Deterministic escalation rules (legal, chargeback, GDPR/regulatory, 3 failed attempts, retrieval < 0.30, refund > $100, low sentiment) | `backend/app/services/policy.py` | None | Completed | `test_policy_all_escalation_triggers` | Done |
+| R-09 | PII redaction (email, card numbers, phone numbers) before LLM, logs, and traces | `backend/app/utils/pii_redaction.py` + `policy.py` | None | Completed | `test_pii_redaction_and_no_leak_in_audit` | Done |
+| R-10 | Controlled agent loop (Reason -> Act -> Observe -> Repeat -> Finalize) with prompt injection defense | `backend/app/agents/agent_support.py` | None | Completed | `test_chat_citations_and_prompt_injection_blocked` | Done |
+| R-11 | Stretch: Conversation-level memory of customer's previous 3 tickets | `agent_support.py` + `get_customer_recent_tickets` | None | Completed | `test_customer_recent_ticket_memory_stretch` | Done |
+| R-12 | Relational DB (12 entities), UTC timestamps, FK/indexes/unique constraints, migrations, 50 synthetic tickets | `backend/app/database/*`, `database/migrations/*`, `database/seed/*` | None | Completed | Migrated 12 tables & seeded 50 tickets | Done |
+| R-13 | REST APIs (auth, chat, tickets, refunds, escalations, knowledge, analytics, evaluation, audit) + JWT + RBAC + rate limiting + OpenAPI | `backend/app/api/*`, `middleware/*`, `main.py` | None | Completed | `backend/tests/test_api_and_security.py` | Done |
+| R-14 | 50 labelled eval cases (15 billing, 15 bugs, 17 how-to, 3 adversarial), metrics, before/after improvement, 3 adversarial transcripts | `eval_support.py`, `eval_cases.json`, `evaluation_results.json` | None | Completed | `test_eval_dataset_distribution_and_zero_harmful_results` | Done |
+| R-15 | 12-page React/Vite/TS/Tailwind/TanStack Query/Recharts SaaS frontend | `frontend/` (built & tested) | None | Completed | `frontend/src/test/app.test.tsx` (4/4 passed) & `vite build` | Done |
+| R-16 | Structured JSON traces (3+) and `audit.log` from live run | 4 traces + `adversarial_transcripts.json` + `audit.log` (209 lines, 0 raw PII) | None | Completed | Verified zero raw PII | Done |
+| R-17 | Dockerfiles, `docker-compose.yml`, env examples, complete docs (11 files), README with 300-word reflection | `Dockerfile`, `frontend/Dockerfile`, `docker-compose.yml`, `docs/*`, `README.md` | Docker daemon not installed locally | Documented clearly | Structural check | Done |

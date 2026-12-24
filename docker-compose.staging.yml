@@ -1,0 +1,45 @@
+# Staging override — run with:
+#   docker compose -f docker-compose.yml -f docker-compose.staging.yml --env-file .env.staging up --build -d
+
+services:
+  db:
+    container_name: cloudpulse-staging-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-support_agent_staging}
+      POSTGRES_USER: ${POSTGRES_USER:-support_staging}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.staging}
+
+  backend:
+    container_name: cloudpulse-staging-backend
+    env_file:
+      - path: .env.staging
+        required: false
+    environment:
+      ENVIRONMENT: staging
+      DEBUG: "false"
+      AI_MODE: ${AI_MODE:-test}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-support_staging}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.staging}@db:5432/${POSTGRES_DB:-support_agent_staging}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set a 32+ char JWT_SECRET_KEY in .env.staging}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3001}
+    ports: !override
+      - "8001:8000"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  frontend:
+    container_name: cloudpulse-staging-frontend
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: ""
+    ports: !override
+      - "3001:80"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

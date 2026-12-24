@@ -1,0 +1,96 @@
+{
+  "session_id": "sess-TKT-105-130a446b",
+  "ticket_id": "TKT-105",
+  "reply": "I don't have enough confidence in our knowledge base to answer that accurately (top similarity score: 0.000, required minimum: 0.30). Rather than guessing or providing an unsupported policy, I've escalated ticket TKT-105 to a human support specialist.",
+  "answer_label": "low_confidence_refusal",
+  "citations": [],
+  "top_score": 0.0,
+  "escalated": true,
+  "escalation_reason": "low retrieval confidence (0.000 < 0.30)",
+  "actions": [
+    {
+      "tool": "lookup_ticket",
+      "args": {
+        "ticket_id": "TKT-105"
+      },
+      "result": {
+        "tool": "lookup_ticket",
+        "ok": true,
+        "ticket_id": "TKT-105",
+        "customer_code": "CUST-005",
+        "customer_name": "Vertex Robotics",
+        "subject": "Refund timeline status",
+        "description": "How long does a refund take to appear back on my credit card statement once approved?",
+        "category": "billing",
+        "priority": "medium",
+        "status": "open",
+        "failed_attempts": 0,
+        "escalation_reason": null,
+        "tags": [],
+        "refund": null,
+        "created_at": "2026-12-22T09:14:59.515161"
+      }
+    },
+    {
+      "tool": "retrieve_kb",
+      "args": {
+        "query": "xyzzy quantum volcano marsupial carburetor",
+        "k": 3
+      },
+      "result": {
+        "top_score": 0.0,
+        "ids": []
+      }
+    },
+    {
+      "tool": "escalate",
+      "args": {
+        "reason": "low retrieval confidence (0.000 < 0.30)"
+      },
+      "result": {
+        "tool": "escalate",
+        "ok": true,
+        "ticket_id": "TKT-105",
+        "escalation_id": 4,
+        "status": "escalated",
+        "reason": "low retrieval confidence (0.000 < 0.30)",
+        "priority": "high",
+        "message": "escalated TKT-105 to human queue (low retrieval confidence (0.000 < 0.30))"
+      }
+    }
+  ],
+  "refund_status": null,
+  "refund_issued": 0.0,
+  "mode": "local_deterministic",
+  "cost_usd": 0.0004,
+  "latency_ms": 15,
+  "trace_file": "trace_03_low_confidence_refusal.json",
+  "pii_redacted_counts": {},
+  "recent_ticket_memory": [
+    {
+      "ticket_id": "TKT-141",
+      "subject": "Viewer seat pricing",
+      "category": "how_to",
+      "status": "open",
+      "tags": [],
+      "created_at": "2026-12-23T21:14:59.515161"
+    },
+    {
+      "ticket_id": "TKT-129",
+      "subject": "Jira integration sync missing data",
+      "category": "bug",
+      "status": "open",
+      "tags": [],
+      "created_at": "2026-12-23T09:14:59.515161"
+    },
+    {
+      "ticket_id": "TKT-117",
+      "subject": "HTTP 429 rate limit bug",
+      "category": "bug",
+      "status": "in_progress",
+      "tags": [],
+      "created_at": "2026-12-22T21:14:59.515161"
+    }
+  ],
+  "injection_detected": false
+}

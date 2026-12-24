@@ -1,0 +1,12 @@
+fastapi==0.165.0
+uvicorn==0.54.0
+sqlalchemy==2.1.9
+pydantic==2.14.4
+openai==2.54.0
+numpy==2.5.5
+pytest==9.2.0
+httpx==0.28.1
+python-jose==3.5.0
+pyjwt==2.15.1
+python-dotenv==1.2.4
+starlette==1.10.0

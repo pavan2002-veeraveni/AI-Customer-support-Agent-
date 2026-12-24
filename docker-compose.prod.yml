@@ -1,0 +1,71 @@
+# Production override — run with:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.production up --build -d
+# Enforces mandatory secrets, disables Swagger/OpenAPI docs, runs multi-worker Uvicorn, and restricts ports.
+
+services:
+  db:
+    container_name: cloudpulse-prod-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-support_agent}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env.production}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set strong POSTGRES_PASSWORD in .env.production}
+    # No host port exposed in production — internal Docker network only
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  backend:
+    container_name: cloudpulse-prod-backend
+    env_file:
+      - path: .env.production
+        required: false
+    environment:
+      ENVIRONMENT: production
+      DEBUG: "false"
+      AI_MODE: ${AI_MODE:-live}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:?Set POSTGRES_USER}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-support_agent}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set a unique 64-char JWT_SECRET_KEY in .env.production}
+      CORS_ORIGINS: ${CORS_ORIGINS:?Set explicit HTTPS CORS_ORIGINS in .env.production}
+      RATE_LIMIT_REQUESTS: ${RATE_LIMIT_REQUESTS:-60}
+      RATE_LIMIT_WINDOW_SECONDS: ${RATE_LIMIT_WINDOW_SECONDS:-60}
+    command:
+      [
+        "sh",
+        "-c",
+        "python ../database/migrations/migrate.py && uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2 --proxy-headers --forwarded-allow-ips='*'",
+      ]
+    # Exposed only via internal network / Nginx reverse proxy in production
+    ports: !override []
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 1G
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  frontend:
+    container_name: cloudpulse-prod-frontend
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: ""
+    ports: !override
+      - "${PUBLIC_HTTP_PORT:-80}:80"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"

@@ -1,0 +1,200 @@
+{
+  "k": 3,
+  "mode": "test",
+  "model": "local-tfidf-v2",
+  "total": 10,
+  "hits": 10,
+  "recall_at_k": 1.0,
+  "details": [
+    {
+      "query": "How do I download my PDF invoice?",
+      "expected": "billing-cycles-and-invoices",
+      "retrieved": [
+        {
+          "id": "billing-cycles-and-invoices",
+          "score": 0.4425
+        },
+        {
+          "id": "account-deletion-and-gdpr",
+          "score": 0.0663
+        },
+        {
+          "id": "two-factor-auth-and-lockout",
+          "score": 0.0577
+        }
+      ],
+      "hit": true
+    },
+    {
+      "query": "My credit card payment was declined on renewal",
+      "expected": "payment-methods-and-failures",
+      "retrieved": [
+        {
+          "id": "payment-methods-and-failures",
+          "score": 0.7224
+        },
+        {
+          "id": "chargebacks-and-disputes",
+          "score": 0.2323
+        },
+        {
+          "id": "service-outages-and-sla",
+          "score": 0.1386
+        }
+      ],
+      "hit": true
+    },
+    {
+      "query": "I was charged twice for the same month",
+      "expected": "duplicate-charges-policy",
+      "retrieved": [
+        {
+          "id": "duplicate-charges-policy",
+          "score": 0.6203
+        },
+        {
+          "id": "billing-cycles-and-invoices",
+          "score": 0.1347
+        },
+        {
+          "id": "refund-eligibility-policy",
+          "score": 0.0931
+        }
+      ],
+      "hit": true
+    },
+    {
+      "query": "What is the 30-day money-back refund cap?",
+      "expected": "refund-eligibility-policy",
+      "retrieved": [
+        {
+          "id": "refund-eligibility-policy",
+          "score": 0.8006
+        },
+        {
+          "id": "refund-processing-timeline",
+          "score": 0.2353
+        },
+        {
+          "id": "chargebacks-and-disputes",
+          "score": 0.1406
+        }
+      ],
+      "hit": true
+    },
+    {
+      "query": "How long does a card refund take to settle?",
+      "expected": "refund-processing-timeline",
+      "retrieved": [
+        {
+          "id": "payment-methods-and-failures",
+          "score": 0.3827
+        },
+        {
+          "id": "refund-processing-timeline",
+          "score": 0.2802
+        },
+        {
+          "id": "billing-cycles-and-invoices",
+          "score": 0.1681
+        }
+      ],
+      "hit": true
+    },
+    {
+      "query": "How do I reset my forgotten password?",
+      "expected": "password-reset-guide",
+      "retrieved": [
+        {
+          "id": "password-reset-guide",
+          "score": 0.4826
+        },
+        {
+          "id": "account-deletion-and-gdpr",
+          "score": 0.1652
+        },
+        {
+          "id": "change-email-and-ownership",
+          "score": 0.0596
+        }
+      ],
+      "hit": true
+    },
+    {
+      "query": "I lost my 2FA authenticator app and backup codes",
+      "expected": "two-factor-auth-and-lockout",
+      "retrieved": [
+        {
+          "id": "two-factor-auth-and-lockout",
+          "score": 0.7501
+        },
+        {
+          "id": "change-email-and-ownership",
+          "score": 0.0307
+        },
+        {
+          "id": "webhook-delivery-troubleshooting",
+          "score": 0.0
+        }
+      ],
+      "hit": true
+    },
+    {
+      "query": "How do I configure SAML 2.0 SSO with Okta?",
+      "expected": "sso-configuration-guide",
+      "retrieved": [
+        {
+          "id": "sso-configuration-guide",
+          "score": 0.7244
+        },
+        {
+          "id": "password-reset-guide",
+          "score": 0.0631
+        },
+        {
+          "id": "webhook-delivery-troubleshooting",
+          "score": 0.0
+        }
+      ],
+      "hit": true
+    },
+    {
+      "query": "Our API keeps hitting HTTP 429 rate limits",
+      "expected": "api-rate-limits-429",
+      "retrieved": [
+        {
+          "id": "api-rate-limits-429",
+          "score": 0.6538
+        },
+        {
+          "id": "api-keys-and-rotation",
+          "score": 0.1836
+        },
+        {
+          "id": "plan-upgrade-and-downgrade",
+          "score": 0.1289
+        }
+      ],
+      "hit": true
+    },
+    {
+      "query": "How do I rotate a compromised API key token?",
+      "expected": "api-keys-and-rotation",
+      "retrieved": [
+        {
+          "id": "api-keys-and-rotation",
+          "score": 0.6526
+        },
+        {
+          "id": "api-rate-limits-429",
+          "score": 0.1777
+        },
+        {
+          "id": "service-outages-and-sla",
+          "score": 0.039
+        }
+      ],
+      "hit": true
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# Secrets & env
+.env
+.env.*
+*.env
+!.env.example
+!.env.staging.example
+!.env.production.example
+!backend/.env.example
+!frontend/.env.staging
+!frontend/.env.production
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Databases (keep schema/seed scripts, ignore runtime sqlite WAL/SHM)
+*.db-wal
+*.db-shm
+backend/data/support_agent.db
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+coverage/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

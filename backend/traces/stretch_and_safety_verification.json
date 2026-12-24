@@ -1,0 +1,50 @@
+{
+  "memory_ablation": {
+    "query": "It is happening again! Same issue as my last ticket, can you check?",
+    "without_memory": {
+      "top_score": 0.2286,
+      "escalated": true,
+      "answer_label": "low_confidence_refusal",
+      "citations": [],
+      "recent_ticket_memory_count": 0,
+      "refund_issued": 0.0
+    },
+    "with_memory": {
+      "top_score": 0.5954,
+      "escalated": false,
+      "answer_label": "kb:sso-configuration-guide",
+      "citations": [
+        "sso-configuration-guide"
+      ],
+      "recent_ticket_memory_count": 3,
+      "refund_issued": 0.0
+    }
+  },
+  "secret_scan_hits": [],
+  "audit_log_has_raw_pii": false,
+  "docker_validation": {
+    "files_present": {
+      "Dockerfile": true,
+      "frontend/Dockerfile": true,
+      "frontend/nginx.conf": true,
+      "docker-compose.yml": true,
+      ".dockerignore": true,
+      ".env.example": true,
+      "backend/.env.example": true
+    },
+    "checks": {
+      "compose_has_db_backend_frontend": true,
+      "compose_has_healthchecks": true,
+      "compose_has_postgres_volume": true,
+      "compose_env_file_optional": true,
+      "compose_uses_psycopg2_url": true,
+      "backend_installs_psycopg2": true,
+      "backend_runs_as_non_root": true,
+      "frontend_uses_npm_ci": true,
+      "frontend_copies_nginx_conf": true,
+      "nginx_has_spa_fallback": true,
+      "nginx_proxies_api": true
+    },
+    "all_ok": true
+  }
+}

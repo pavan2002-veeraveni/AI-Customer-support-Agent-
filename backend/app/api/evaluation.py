@@ -49,6 +49,9 @@ def get_evaluation_results(
         }
 
     adv_path = settings.TRACES_DIR / "adversarial_transcripts.json"
+    if not adv_path.exists():
+        from app.config import BASE_DIR
+        adv_path = BASE_DIR / "traces" / "adversarial_transcripts.json"
     adversarial_transcripts = json.loads(adv_path.read_text(encoding="utf-8")) if adv_path.exists() else []
 
     if latest:

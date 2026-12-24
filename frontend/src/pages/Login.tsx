@@ -2,7 +2,41 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Bot, ShieldCheck, Lock } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
-import { Button, Card } from '../components/common/ui'
+import { Badge, Button, Card } from '../components/common/ui'
+
+const DEMO_ACCOUNTS: Array<{
+  role: 'admin' | 'agent' | 'customer'
+  label: string
+  email: string
+  password: string
+  access: string
+  variant: 'purple' | 'info' | 'success'
+}> = [
+  {
+    role: 'admin',
+    label: 'Admin',
+    email: 'admin@cloudpulse.example',
+    password: 'AdminPass123!',
+    access: 'Full console, refunds, eval & KB delete',
+    variant: 'purple',
+  },
+  {
+    role: 'agent',
+    label: 'Agent',
+    email: 'agent@cloudpulse.example',
+    password: 'AgentPass123!',
+    access: 'Tickets, escalations, refunds & KB edit',
+    variant: 'info',
+  },
+  {
+    role: 'customer',
+    label: 'Customer',
+    email: 'customer@cloudpulse.example',
+    password: 'CustomerPass123!',
+    access: 'Self-service portal (own tickets only)',
+    variant: 'success',
+  },
+]
 
 export function Login() {
   const { login, register } = useAuth()
@@ -34,7 +68,7 @@ export function Login() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 p-4">
-      <div className="w-full max-w-md space-y-6">
+      <div className="w-full max-w-lg space-y-6">
         <div className="text-center">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-600 shadow-lg shadow-blue-900/50 mb-4">
             <Bot className="w-8 h-8 text-white" />
@@ -119,43 +153,44 @@ export function Login() {
           </form>
 
           {mode === 'login' && (
-            <div className="mt-5 pt-4 border-t border-slate-100">
-              <p className="text-[11px] font-medium text-slate-500 mb-2 flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                Synthetic Demo Accounts (RBAC)
+            <div className="mt-5 pt-4 border-t border-slate-200 space-y-2.5">
+              <p className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                Demo Login Credentials (Synthetic RBAC Accounts)
               </p>
-              <div className="grid grid-cols-3 gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail('admin@cloudpulse.example')
-                    setPassword('AdminPass123!')
-                  }}
-                  className="text-[11px] py-1.5 px-2 rounded border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium"
-                >
-                  Admin
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail('agent@cloudpulse.example')
-                    setPassword('AgentPass123!')
-                  }}
-                  className="text-[11px] py-1.5 px-2 rounded border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium"
-                >
-                  Agent
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail('customer@cloudpulse.example')
-                    setPassword('CustomerPass123!')
-                  }}
-                  className="text-[11px] py-1.5 px-2 rounded border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium"
-                >
-                  Customer
-                </button>
+              <div className="space-y-2">
+                {DEMO_ACCOUNTS.map((acct) => (
+                  <div
+                    key={acct.role}
+                    className="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-slate-50 border border-slate-200"
+                  >
+                    <div className="min-w-0 text-[11px] space-y-0.5">
+                      <div className="flex items-center gap-2">
+                        <Badge variant={acct.variant} className="uppercase text-[10px]">
+                          {acct.label}
+                        </Badge>
+                        <span className="text-slate-500 truncate">{acct.access}</span>
+                      </div>
+                      <div className="font-mono text-slate-800 truncate">
+                        {acct.email} &nbsp;|&nbsp; <span className="font-semibold">{acct.password}</span>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEmail(acct.email)
+                        setPassword(acct.password)
+                      }}
+                      className="shrink-0 text-[11px] py-1 px-2.5 rounded-md border border-slate-300 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 text-slate-700 font-semibold transition"
+                    >
+                      Use
+                    </button>
+                  </div>
+                ))}
               </div>
+              <p className="text-[10px] text-slate-400">
+                Synthetic demo accounts only — no real customer PII or real financial transactions.
+              </p>
             </div>
           )}
         </Card>

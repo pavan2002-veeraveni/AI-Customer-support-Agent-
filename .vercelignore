@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+!.env.example
+!frontend/.env.production
+!frontend/.env.staging
+node_modules
+frontend/node_modules
+frontend/dist
+__pycache__
+.pytest_cache
+backend/data/support_agent.db
+*.db-wal
+*.db-shm
+.vscode

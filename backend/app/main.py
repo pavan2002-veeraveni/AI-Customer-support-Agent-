@@ -8,7 +8,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import analytics, audit, auth, chat, escalations, evaluation, knowledge, refunds, tickets
 from app.config import get_settings
-from app.database.connection import init_db
+from app.database.bootstrap_seed import bootstrap_demo_data_if_empty
+from app.database.connection import SessionLocal, init_db
 from app.middleware.authentication import require_roles
 from app.middleware.security import RateLimitMiddleware, SecurityHeadersMiddleware, register_exception_handlers
 
@@ -19,6 +20,9 @@ settings = get_settings()
 async def lifespan(_app: FastAPI):
     settings.validate_for_environment()
     init_db()
+    if settings.IS_VERCEL:
+        with SessionLocal() as db:
+            bootstrap_demo_data_if_empty(db)
     yield
 
 

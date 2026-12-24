@@ -21,9 +21,13 @@ class Settings:
     ENVIRONMENT: str = os.getenv("ENVIRONMENT", "development").strip().lower()
     DEBUG: bool = os.getenv("DEBUG", "false").lower() == "true" and ENVIRONMENT != "production"
 
-    # Database (SQLite for dev, PostgreSQL URL supported directly for prod)
+    # Database (SQLite for dev/serverless /tmp, PostgreSQL URL supported directly for prod)
+    IS_VERCEL: bool = bool(os.getenv("VERCEL"))
     DATABASE_URL: str = os.getenv(
-        "DATABASE_URL", f"sqlite:///{(BASE_DIR / 'data' / 'support_agent.db').as_posix()}"
+        "DATABASE_URL",
+        "sqlite:////tmp/support_agent.db"
+        if os.getenv("VERCEL")
+        else f"sqlite:///{(BASE_DIR / 'data' / 'support_agent.db').as_posix()}",
     )
 
     # AI / RAG configuration
@@ -61,12 +65,14 @@ class Settings:
         if origin.strip()
     ]
 
-    # File paths
+    # File paths (redirect writable paths to /tmp on Vercel serverless runtime)
     KB_DIR: Path = Path(os.getenv("KB_DIR", str(BASE_DIR / "kb")))
     DATA_DIR: Path = Path(os.getenv("DATA_DIR", str(BASE_DIR / "data")))
-    TRACES_DIR: Path = Path(os.getenv("TRACES_DIR", str(BASE_DIR / "traces")))
-    AUDIT_DIR: Path = Path(os.getenv("AUDIT_DIR", str(BASE_DIR / "audit")))
-    AUDIT_LOG_PATH: Path = Path(os.getenv("AUDIT_LOG_PATH", str(BASE_DIR / "audit" / "audit.log")))
+    TRACES_DIR: Path = Path(os.getenv("TRACES_DIR", "/tmp/traces" if os.getenv("VERCEL") else str(BASE_DIR / "traces")))
+    AUDIT_DIR: Path = Path(os.getenv("AUDIT_DIR", "/tmp/audit" if os.getenv("VERCEL") else str(BASE_DIR / "audit")))
+    AUDIT_LOG_PATH: Path = Path(
+        os.getenv("AUDIT_LOG_PATH", "/tmp/audit/audit.log" if os.getenv("VERCEL") else str(BASE_DIR / "audit" / "audit.log"))
+    )
     TICKETS_JSON_PATH: Path = Path(os.getenv("TICKETS_JSON_PATH", str(BASE_DIR / "data" / "tickets.json")))
     EVAL_CASES_PATH: Path = Path(os.getenv("EVAL_CASES_PATH", str(BASE_DIR / "data" / "eval_cases.json")))
 

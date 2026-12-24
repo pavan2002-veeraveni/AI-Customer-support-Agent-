@@ -275,7 +275,7 @@ def run_evaluation(
             )
         db.commit()
 
-    if write_artifacts:
+    if write_artifacts and not settings.IS_VERCEL:
         settings.DATA_DIR.mkdir(parents=True, exist_ok=True)
         (settings.DATA_DIR / f"evaluation_results_{label}.json").write_text(
             json.dumps(result_bundle, indent=2, ensure_ascii=False), encoding="utf-8"
